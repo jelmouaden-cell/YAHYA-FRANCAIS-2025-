@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Certificat de réussite - L'Aventure de Yahya">
+  <title>Certificat - L'Aventure de Yahya</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Styles spécifiques au certificat */
+    .certificate-ornament {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.15;
+    }
+    .certificate-ornament:nth-child(1) { top: 20px; left: 20px; }
+    .certificate-ornament:nth-child(2) { top: 20px; right: 20px; }
+    .certificate-ornament:nth-child(3) { bottom: 20px; left: 20px; }
+    .certificate-ornament:nth-child(4) { bottom: 20px; right: 20px; }
+    .certificate-ornament:nth-child(5) { top: 50%; left: 15px; }
+    .certificate-ornament:nth-child(6) { top: 50%; right: 15px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .stat-card {
+      background: var(--light-gray);
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+
+    .stat-card-number {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .stat-card-label {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
+      .certificate-card { 
+        box-shadow: none !important; 
+        border: 3px solid #F9C74F !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar no-print">
+    <a href="index.html" class="nav-brand">
+      <span class="nav-brand-icon">🚀</span>
+      <span>L'Aventure de Yahya</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html"><span>🏠</span><span>Accueil</span></a></li>
+      <li><a href="lecons.html"><span>📚</span><span>Leçons</span></a></li>
+      <li><a href="jeux.html"><span>🎮</span><span>Jeux</span></a></li>
+      <li><a href="certificat.html" class="active"><span>🏆</span><span>Certificat</span></a></li>
+    </ul>
+    <div class="nav-progress">
+      <div class="nav-progress-bar">
+        <div class="nav-progress-fill" style="width: 0%"></div>
+      </div>
+      <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-light);">
+        <span class="nav-progress-text">0%</span>
+      </span>
+      <div class="nav-stars">
+        <span>⭐</span>
+        <span class="nav-stars-display">0</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Certificat -->
+  <div class="certificate-page">
+    <div class="container">
+      <div class="section-header no-print">
+        <h1 class="section-title">🏆 Ton Certificat</h1>
+        <p class="section-subtitle">Quand tu auras terminé les 20 leçons, ton certificat apparaîtra ici !</p>
+      </div>
+
+      <!-- Certificat verrouillé -->
+      <div id="certificate-locked" style="display: none;">
+        <div class="certificate-container">
+          <div class="certificate-card certificate-locked">
+            <div class="locked-icon">🔒</div>
+            <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem;">Certificat verrouillé</h2>
+            <p class="locked-text">Termine les 20 leçons pour débloquer ton certificat de réussite !</p>
+            <div class="locked-progress">
+              <div class="flex-between mb-1">
+                <span style="font-weight: 700; font-size: 0.875rem;">Progression</span>
+                <span style="font-weight: 700; font-size: 0.875rem; color: var(--primary);" id="lock-progress-text">0%</span>
+              </div>
+              <div class="progress-container">
+                <div class="progress-fill" id="lock-progress-bar" style="width: 0%"></div>
+              </div>
+            </div>
+            <div style="margin-top: 1.5rem;">
+              <a href="lecons.html" class="btn btn-primary">📚 Continuer les leçons</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certificat débloqué -->
+      <div id="certificate-unlocked" style="display: none;">
+        <div class="certificate-container">
+          <div class="certificate-card" id="certificate-print-area" style="position: relative;">
+            <!-- Ornements décoratifs -->
+            <div class="certificate-ornament">⭐</div>
+            <div class="certificate-ornament">⭐</div>
+            <div class="certificate-ornament">⭐</div>
+            <div class="certificate-ornament">⭐</div>
+            <div class="certificate-ornament">🌟</div>
+            <div class="certificate-ornament">🌟</div>
+
+            <div class="certificate-seal">🏆</div>
+            <h1 class="certificate-title">CERTIFICAT DE RÉUSSITE</h1>
+            <p class="certificate-subtitle">Programme de français - Vacances d'été 2025</p>
+
+            <div style="margin: 2rem 0; padding: 1.5rem; background: var(--light-gray); border-radius: var(--radius-lg);">
+              <p style="font-size: 1rem; color: var(--text-light); margin-bottom: 0.5rem;">Ce certificat est décerné à</p>
+              <div class="certificate-recipient">Yahya Armich</div>
+            </div>
+
+            <p class="certificate-text">
+              Pour sa participation active et ses progrès remarquables en langue française<br>
+              lors du programme d'été "L'Aventure de Yahya".
+            </p>
+
+            <p class="certificate-text" style="margin-top: 1rem;">
+              <strong>Résultats obtenus :</strong>
+            </p>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-card-number" id="cert-lessons">20/20</div>
+                <div class="stat-card-label">Leçons terminées</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-number" id="cert-stars">0</div>
+                <div class="stat-card-label">Étoiles collectées</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-number" id="cert-badges">0</div>
+                <div class="stat-card-label">Badges débloqués</div>
+              </div>
+            </div>
+
+            <p class="certificate-date">
+              Délivré le <strong id="cert-date"></strong>
+            </p>
+
+            <div class="certificate-signature">
+              <p style="font-size: 0.875rem; color: var(--text-light); margin-bottom: 0.5rem;">Signature numérique</p>
+              <div class="signature-line">L'Aventure de Yahya</div>
+              <p style="font-size: 0.75rem; color: var(--text-light); margin-top: 0.5rem;">
+                Programme éducatif de français pour les vacances d'été
+              </p>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="certificate-actions no-print">
+            <button class="btn btn-primary btn-lg" onclick="printCertificate()">
+              <span>🖨️</span> Imprimer le certificat
+            </button>
+            <button class="btn btn-secondary btn-lg" onclick="downloadCertificate()">
+              <span>💾</span> Télécharger en PDF
+            </button>
+            <a href="index.html" class="btn btn-outline btn-lg">
+              <span>🏠</span> Retour à l'accueil
+            </a>
+          </div>
+
+          <!-- Message de félicitations -->
+          <div style="text-align: center; margin-top: 2rem; padding: 2rem; background: var(--white); border-radius: var(--radius-xl); box-shadow: var(--shadow-md);" class="no-print">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🎉</div>
+            <h3 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--purple);">
+              Félicitations Yahya !
+            </h3>
+            <p style="color: var(--text-light); max-width: 500px; margin: 0 auto;">
+              Tu as terminé tout le programme ! Tu peux être fier de toi. Continue à pratiquer le français 
+              et tu deviendras bilingue ! 🌟
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer no-print">
+    <p class="footer-text">
+      <span>🚀</span> L'Aventure de Yahya - Programme de français pour les vacances d'été 2025
+      <br><span class="footer-heart">❤️</span> Créé avec amour pour Yahya Armich
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="certificat.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      checkCertificateStatus();
+    });
+  </script>
+</body>
+</html>

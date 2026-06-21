@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Les 20 leçons de français - L'Aventure de Yahya">
+  <title>Leçons - L'Aventure de Yahya</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <span class="nav-brand-icon">🚀</span>
+      <span>L'Aventure de Yahya</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html"><span>🏠</span><span>Accueil</span></a></li>
+      <li><a href="lecons.html" class="active"><span>📚</span><span>Leçons</span></a></li>
+      <li><a href="jeux.html"><span>🎮</span><span>Jeux</span></a></li>
+      <li><a href="certificat.html"><span>🏆</span><span>Certificat</span></a></li>
+    </ul>
+    <div class="nav-progress">
+      <div class="nav-progress-bar">
+        <div class="nav-progress-fill" style="width: 0%"></div>
+      </div>
+      <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-light);">
+        <span class="nav-progress-text">0%</span>
+      </span>
+      <div class="nav-stars">
+        <span>⭐</span>
+        <span class="nav-stars-display">0</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Leçons -->
+  <div class="lessons-page">
+    <div class="container">
+      <!-- Header -->
+      <div class="section-header">
+        <h1 class="section-title">📚 Les Leçons</h1>
+        <p class="section-subtitle">20 leçons pour maîtriser le français ! Choisis ta semaine et commence à apprendre.</p>
+      </div>
+
+      <!-- Onglets des semaines -->
+      <div class="lessons-tabs">
+        <button class="tab-btn active" data-week="all">Toutes</button>
+        <button class="tab-btn" data-week="1">Semaine 1</button>
+        <button class="tab-btn" data-week="2">Semaine 2</button>
+        <button class="tab-btn" data-week="3">Semaine 3</button>
+        <button class="tab-btn" data-week="4">Semaine 4</button>
+      </div>
+
+      <!-- Grille des leçons -->
+      <div class="grid grid-2" id="lessons-grid">
+        <!-- Rempli par JavaScript -->
+      </div>
+
+      <!-- Détail de la leçon -->
+      <div id="lesson-detail-container" style="display: none; margin-top: 2rem;">
+        <div class="lesson-detail">
+          <div class="lesson-detail-header">
+            <div class="lesson-detail-number" id="detail-number">1</div>
+            <h2 class="lesson-detail-title" id="detail-title">Titre de la leçon</h2>
+            <p class="lesson-detail-objective" id="detail-objective">Objectif</p>
+            <div class="mt-2" id="detail-stars"></div>
+          </div>
+
+          <div class="lesson-content" id="detail-content">
+            <!-- Contenu rempli par JS -->
+          </div>
+
+          <!-- Vocabulaire -->
+          <div id="detail-vocabulary" style="display: none;">
+            <h3>📖 Vocabulaire</h3>
+            <div class="vocab-grid" id="vocab-grid"></div>
+          </div>
+
+          <!-- Exemples -->
+          <div id="detail-examples" style="display: none;">
+            <h3>💬 Exemples</h3>
+            <div id="examples-list"></div>
+          </div>
+
+          <!-- Quiz -->
+          <div class="quiz-container" id="quiz-container" style="display: none;">
+            <div class="quiz-title">🎯 Mini Quiz</div>
+            <div id="quiz-content">
+              <div class="quiz-question" id="quiz-question">Question</div>
+              <div class="quiz-options" id="quiz-options"></div>
+              <div class="quiz-result" id="quiz-result" style="display: none;"></div>
+              <div class="quiz-navigation">
+                <button class="btn btn-outline btn-sm" id="quiz-prev" style="visibility: hidden;">← Précédent</button>
+                <span id="quiz-counter">1/4</span>
+                <button class="btn btn-primary btn-sm" id="quiz-next" style="visibility: hidden;">Suivant →</button>
+              </div>
+            </div>
+            <div id="quiz-final" style="display: none; text-align: center;">
+              <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+              <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Quiz terminé !</h3>
+              <p style="font-size: 1.25rem; margin-bottom: 1rem;">
+                Tu as obtenu <strong id="final-score">0</strong> / <strong id="final-total">0</strong>
+              </p>
+              <div id="final-stars" style="margin-bottom: 1.5rem;"></div>
+              <button class="btn btn-primary" id="complete-lesson-btn">✅ Terminer la leçon</button>
+            </div>
+          </div>
+
+          <!-- Navigation de la leçon -->
+          <div class="flex flex-between mt-4" style="padding-top: 2rem; border-top: 2px solid var(--light-gray);">
+            <button class="btn btn-outline" id="prev-lesson-btn">← Leçon précédente</button>
+            <button class="btn btn-outline" id="back-to-list-btn">📋 Liste des leçons</button>
+            <button class="btn btn-primary" id="next-lesson-btn">Leçon suivante →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p class="footer-text">
+      <span>🚀</span> L'Aventure de Yahya - Programme de français pour les vacances d'été 2025
+      <br><span class="footer-heart">❤️</span> Créé avec amour pour Yahya Armich
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="lecons.js"></script>
+  <script>
+    let currentLessonId = null;
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let quizAnswers = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Vérifier si une leçon est demandée dans l'URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const lessonParam = urlParams.get('lecon');
+
+      renderLessonsList();
+
+      if (lessonParam) {
+        showLesson(parseInt(lessonParam));
+      }
+
+      // Gestion des onglets
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderLessonsList(btn.dataset.week);
+        });
+      });
+    });
+
+    function renderLessonsList(filterWeek = 'all') {
+      const grid = document.getElementById('lessons-grid');
+      const completed = Progression.getCompletedLessons();
+
+      let lessonsToShow = LESSONS_DATA;
+      if (filterWeek !== 'all') {
+        lessonsToShow = LESSONS_DATA.filter(l => l.week === parseInt(filterWeek));
+      }
+
+      grid.innerHTML = lessonsToShow.map(lesson => {
+        const isCompleted = completed.includes(lesson.id);
+        const isCurrent = !isCompleted && (lesson.id === 1 || completed.includes(lesson.id - 1));
+        const stars = Progression.getQuizScore(lesson.id);
+
+        return `
+          <div class="week-card ${isCompleted ? 'completed' : ''} ${isCurrent ? 'current' : ''}" 
+               style="cursor: pointer; ${isCompleted ? 'border-color: #86EFAC;' : ''} ${isCurrent ? 'border-color: var(--primary-light);' : ''}"
+               onclick="showLesson(${lesson.id})">
+            <div class="week-header">
+              <div class="flex" style="align-items: center; gap: 0.75rem;">
+                <div class="lesson-number" style="background: ${isCompleted ? 'var(--gradient-secondary)' : getWeekGradient(lesson.week)};">
+                  ${lesson.id}
+                </div>
+                <div>
+                  <div class="week-title">${lesson.icon} ${lesson.title}</div>
+                  <div style="font-size: 0.875rem; color: var(--text-light);">${lesson.objective}</div>
+                </div>
+              </div>
+              <div class="lesson-status" style="font-size: 1.5rem;">
+                ${isCompleted ? '✅' : isCurrent ? '▶️' : '🔒'}
+              </div>
+            </div>
+            ${isCompleted ? `<div style="margin-top: 0.75rem;">${renderStars(stars)}</div>` : ''}
+            <div style="margin-top: 0.5rem;">
+              <span class="badge badge-${['primary', 'secondary', 'purple', 'blue'][lesson.week - 1]}">
+                Semaine ${lesson.week}
+              </span>
+              ${isCompleted ? '<span class="badge badge-green">Terminé</span>' : ''}
+              ${isCurrent ? '<span class="badge badge-yellow">En cours</span>' : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function showLesson(lessonId) {
+      const lesson = LESSONS_DATA.find(l => l.id === lessonId);
+      const content = LESSONS_CONTENT[lessonId];
+
+      if (!lesson || !content) {
+        Toast.show('Leçon non trouvée', 'error');
+        return;
+      }
+
+      currentLessonId = lessonId;
+      currentQuizIndex = 0;
+      quizScore = 0;
+      quizAnswers = [];
+
+      // Masquer la liste, afficher le détail
+      document.getElementById('lessons-grid').style.display = 'none';
+      document.querySelector('.lessons-tabs').style.display = 'none';
+      document.getElementById('lesson-detail-container').style.display = 'block';
+
+      // Remplir les infos
+      document.getElementById('detail-number').textContent = lessonId;
+      document.getElementById('detail-number').style.background = getWeekGradient(lesson.week);
+      document.getElementById('detail-title').textContent = lesson.icon + ' ' + content.title;
+      document.getElementById('detail-objective').textContent = content.objective;
+
+      // Étoiles actuelles
+      const currentStars = Progression.getQuizScore(lessonId);
+      document.getElementById('detail-stars').innerHTML = currentStars > 0 
+        ? `<span style="color: var(--orange); font-weight: 700;">⭐ ${currentStars} étoile(s) gagnée(s)</span>`
+        : '<span style="color: var(--text-light); font-size: 0.875rem;">Pas encore d\'étoiles - Fais le quiz !</span>';
+
+      // Contenu
+      document.getElementById('detail-content').innerHTML = content.explanation;
+
+      // Vocabulaire
+      if (content.vocabulary && content.vocabulary.length > 0) {
+        document.getElementById('detail-vocabulary').style.display = 'block';
+        document.getElementById('vocab-grid').innerHTML = content.vocabulary.map(v => `
+          <div class="vocab-card">
+            <div class="vocab-word">${v.word}</div>
+            <div class="vocab-translation">${v.translation}</div>
+          </div>
+        `).join('');
+      } else {
+        document.getElementById('detail-vocabulary').style.display = 'none';
+      }
+
+      // Exemples
+      if (content.examples && content.examples.length > 0) {
+        document.getElementById('detail-examples').style.display = 'block';
+        document.getElementById('examples-list').innerHTML = content.examples.map(e => `
+          <div class="example-box">
+            <div class="french">${e.french}</div>
+            <div class="arabic">${e.arabic}</div>
+          </div>
+        `).join('');
+      } else {
+        document.getElementById('detail-examples').style.display = 'none';
+      }
+
+      // Quiz
+      if (content.quiz && content.quiz.length > 0) {
+        document.getElementById('quiz-container').style.display = 'block';
+        document.getElementById('quiz-content').style.display = 'block';
+        document.getElementById('quiz-final').style.display = 'none';
+        renderQuizQuestion();
+      } else {
+        document.getElementById('quiz-container').style.display = 'none';
+      }
+
+      // Boutons de navigation
+      document.getElementById('prev-lesson-btn').style.visibility = lessonId > 1 ? 'visible' : 'hidden';
+      document.getElementById('next-lesson-btn').style.visibility = lessonId < TOTAL_LESSONS ? 'visible' : 'hidden';
+
+      // Scroll vers le contenu
+      document.getElementById('lesson-detail-container').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderQuizQuestion() {
+      const content = LESSONS_CONTENT[currentLessonId];
+      const question = content.quiz[currentQuizIndex];
+
+      document.getElementById('quiz-question').textContent = question.question;
+      document.getElementById('quiz-counter').textContent = `${currentQuizIndex + 1}/${content.quiz.length}`;
+      document.getElementById('quiz-result').style.display = 'none';
+      document.getElementById('quiz-result').className = 'quiz-result';
+
+      const optionsHtml = question.options.map((option, idx) => `
+        <button class="quiz-option" data-index="${idx}" onclick="selectQuizAnswer(${idx})">${option}</button>
+      `).join('');
+      document.getElementById('quiz-options').innerHTML = optionsHtml;
+
+      document.getElementById('quiz-prev').style.visibility = currentQuizIndex > 0 ? 'visible' : 'hidden';
+      document.getElementById('quiz-next').style.visibility = 'hidden';
+    }
+
+    function selectQuizAnswer(answerIndex) {
+      const content = LESSONS_CONTENT[currentLessonId];
+      const question = content.quiz[currentQuizIndex];
+      const isCorrect = answerIndex === question.correct;
+
+      quizAnswers[currentQuizIndex] = isCorrect;
+      if (isCorrect) quizScore++;
+
+      // Marquer les options
+      document.querySelectorAll('.quiz-option').forEach((btn, idx) => {
+        btn.classList.add('disabled');
+        if (idx === question.correct) {
+          btn.classList.add('correct');
+        } else if (idx === answerIndex && !isCorrect) {
+          btn.classList.add('incorrect');
+        }
+      });
+
+      // Afficher le résultat
+      const resultEl = document.getElementById('quiz-result');
+      resultEl.style.display = 'block';
+      if (isCorrect) {
+        resultEl.className = 'quiz-result correct';
+        resultEl.innerHTML = '✅ Bonne réponse ! Bravo !';
+      } else {
+        resultEl.className = 'quiz-result incorrect';
+        resultEl.innerHTML = `❌ Mauvaise réponse. La bonne réponse était : ${question.options[question.correct]}`;
+      }
+
+      // Afficher le bouton suivant
+      const isLast = currentQuizIndex >= content.quiz.length - 1;
+      document.getElementById('quiz-next').style.visibility = 'visible';
+      document.getElementById('quiz-next').textContent = isLast ? 'Voir le résultat →' : 'Suivant →';
+      document.getElementById('quiz-next').onclick = isLast ? showFinalResult : () => {
+        currentQuizIndex++;
+        renderQuizQuestion();
+      };
+    }
+
+    function showFinalResult() {
+      const content = LESSONS_CONTENT[currentLessonId];
+      const totalQuestions = content.quiz.length;
+      const percent = Math.round((quizScore / totalQuestions) * 100);
+      const stars = percent >= 80 ? 3 : percent >= 50 ? 2 : percent >= 25 ? 1 : 0;
+
+      // Sauvegarder le score
+      const currentBest = Progression.getQuizScore(currentLessonId);
+      if (stars > currentBest) {
+        Progression.setQuizScore(currentLessonId, stars);
+        if (stars > currentBest) {
+          Progression.addStars(stars - currentBest);
+        }
+      }
+
+      document.getElementById('quiz-content').style.display = 'none';
+      document.getElementById('quiz-final').style.display = 'block';
+      document.getElementById('final-score').textContent = quizScore;
+      document.getElementById('final-total').textContent = totalQuestions;
+      document.getElementById('final-stars').innerHTML = renderStars(stars);
+
+      // Bouton terminer
+      const isCompleted = Progression.isLessonCompleted(currentLessonId);
+      const completeBtn = document.getElementById('complete-lesson-btn');
+      if (isCompleted) {
+        completeBtn.textContent = '✅ Leçon déjà terminée';
+        completeBtn.disabled = true;
+        completeBtn.style.opacity = '0.6';
+      } else {
+        completeBtn.textContent = '✅ Terminer la leçon';
+        completeBtn.disabled = false;
+        completeBtn.style.opacity = '1';
+        completeBtn.onclick = () => {
+          Progression.completeLesson(currentLessonId, stars);
+          Toast.show(`Leçon ${currentLessonId} terminée ! +${stars} ⭐`, 'success');
+          Confetti.launch();
+          updateNavbar();
+          setTimeout(() => {
+            showBackToList();
+          }, 2000);
+        };
+      }
+    }
+
+    function showBackToList() {
+      document.getElementById('lessons-grid').style.display = 'grid';
+      document.querySelector('.lessons-tabs').style.display = 'flex';
+      document.getElementById('lesson-detail-container').style.display = 'none';
+      renderLessonsList();
+      updateNavbar();
+    }
+
+    // Événements des boutons
+    document.getElementById('prev-lesson-btn').addEventListener('click', () => {
+      if (currentLessonId > 1) showLesson(currentLessonId - 1);
+    });
+
+    document.getElementById('next-lesson-btn').addEventListener('click', () => {
+      if (currentLessonId < TOTAL_LESSONS) showLesson(currentLessonId + 1);
+    });
+
+    document.getElementById('back-to-list-btn').addEventListener('click', showBackToList);
+
+    document.getElementById('quiz-prev').addEventListener('click', () => {
+      if (currentQuizIndex > 0) {
+        currentQuizIndex--;
+        renderQuizQuestion();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jeux éducatifs de français - L'Aventure de Yahya">
+  <title>Jeux - L'Aventure de Yahya</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <span class="nav-brand-icon">🚀</span>
+      <span>L'Aventure de Yahya</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html"><span>🏠</span><span>Accueil</span></a></li>
+      <li><a href="lecons.html"><span>📚</span><span>Leçons</span></a></li>
+      <li><a href="jeux.html" class="active"><span>🎮</span><span>Jeux</span></a></li>
+      <li><a href="certificat.html"><span>🏆</span><span>Certificat</span></a></li>
+    </ul>
+    <div class="nav-progress">
+      <div class="nav-progress-bar">
+        <div class="nav-progress-fill" style="width: 0%"></div>
+      </div>
+      <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-light);">
+        <span class="nav-progress-text">0%</span>
+      </span>
+      <div class="nav-stars">
+        <span>⭐</span>
+        <span class="nav-stars-display">0</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Jeux -->
+  <div class="lessons-page">
+    <div class="container">
+      <!-- Header -->
+      <div class="section-header">
+        <h1 class="section-title">🎮 Les Jeux</h1>
+        <p class="section-subtitle">Apprends en t'amusant avec ces 4 jeux éducatifs ! Chaque jeu te fait gagner des étoiles.</p>
+      </div>
+
+      <!-- Grille des jeux -->
+      <div class="games-grid" id="games-menu">
+        <div class="game-card" onclick="showGame('memory')">
+          <div class="game-icon">🧠</div>
+          <h3 class="game-title">Jeu de Mémoire</h3>
+          <p class="game-description">Retourne les cartes et trouve les paires correspondantes. Entraîne ta mémoire !</p>
+          <span class="badge badge-primary">Mémoire</span>
+          <div style="margin-top: 0.75rem; font-size: 0.875rem; color: var(--text-light);">
+            Meilleur score: <strong id="best-memory">0</strong>
+          </div>
+        </div>
+
+        <div class="game-card" onclick="showGame('scramble')">
+          <div class="game-icon">🔤</div>
+          <h3 class="game-title">Mots Mélangés</h3>
+          <p class="game-description">Remets les lettres dans le bon ordre pour former des mots français. 10 mots à découvrir !</p>
+          <span class="badge badge-secondary">Vocabulaire</span>
+          <div style="margin-top: 0.75rem; font-size: 0.875rem; color: var(--text-light);">
+            Meilleur score: <strong id="best-scramble">0</strong>
+          </div>
+        </div>
+
+        <div class="game-card" onclick="showGame('quiz')">
+          <div class="game-icon">⚡</div>
+          <h3 class="game-title">Quiz Rapide</h3>
+          <p class="game-description">Réponds aux questions le plus vite possible ! Le chronomètre tourne...</p>
+          <span class="badge badge-purple">Réflexe</span>
+          <div style="margin-top: 0.75rem; font-size: 0.875rem; color: var(--text-light);">
+            Meilleur score: <strong id="best-quiz">0</strong>
+          </div>
+        </div>
+
+        <div class="game-card" onclick="showGame('matching')">
+          <div class="game-icon">🎯</div>
+          <h3 class="game-title">Correspondance</h3>
+          <p class="game-description">Associe les mots français avec leur traduction arabe. 8 paires à trouver !</p>
+          <span class="badge badge-blue">Traduction</span>
+          <div style="margin-top: 0.75rem; font-size: 0.875rem; color: var(--text-light);">
+            Meilleur score: <strong id="best-matching">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zone de jeu -->
+      <div id="game-area" style="display: none;">
+        <div class="game-area">
+          <div class="game-header">
+            <div>
+              <h2 id="game-title">Jeu</h2>
+              <p id="game-description" style="color: var(--text-light); margin-top: 0.25rem;">Description</p>
+            </div>
+            <div class="game-score">
+              <div class="score-item">
+                <div class="score-label">Score</div>
+                <div class="score-value" id="game-score">0</div>
+              </div>
+              <div class="score-item">
+                <div class="score-label">Temps</div>
+                <div class="score-value" id="game-time">0s</div>
+              </div>
+              <div class="score-item">
+                <div class="score-label">Coups</div>
+                <div class="score-value" id="game-moves">0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contrôles du jeu -->
+          <div class="flex flex-center mb-3" style="gap: 0.75rem;">
+            <button class="btn btn-primary" id="game-start-btn" onclick="startCurrentGame()">
+              <span>▶️</span> Commencer
+            </button>
+            <button class="btn btn-outline" onclick="showGamesMenu()">
+              <span>📋</span> Autres jeux
+            </button>
+          </div>
+
+          <!-- Contenu du jeu -->
+          <div id="game-content" style="min-height: 300px;">
+            <div style="text-align: center; padding: 3rem; color: var(--text-light);">
+              <div style="font-size: 4rem; margin-bottom: 1rem;">🎮</div>
+              <p style="font-size: 1.125rem; font-weight: 700;">Clique sur "Commencer" pour jouer !</p>
+            </div>
+          </div>
+
+          <!-- Résultat du jeu -->
+          <div id="game-result" style="display: none; text-align: center; padding: 2rem;">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+            <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Partie terminée !</h3>
+            <p style="font-size: 1.125rem; margin-bottom: 1rem;">
+              Score: <strong id="result-score">0</strong> | 
+              Temps: <strong id="result-time">0s</strong> | 
+              Étoiles: <span id="result-stars"></span>
+            </p>
+            <div class="flex flex-center" style="gap: 0.75rem;">
+              <button class="btn btn-primary" onclick="startCurrentGame()">🔄 Rejouer</button>
+              <button class="btn btn-outline" onclick="showGamesMenu()">📋 Menu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p class="footer-text">
+      <span>🚀</span> L'Aventure de Yahya - Programme de français pour les vacances d'été 2025
+      <br><span class="footer-heart">❤️</span> Créé avec amour pour Yahya Armich
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="jeux.js"></script>
+  <script>
+    let currentGame = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateBestScores();
+    });
+
+    function showGame(gameType) {
+      currentGame = gameType;
+      document.getElementById('games-menu').style.display = 'none';
+      document.getElementById('game-area').style.display = 'block';
+      document.getElementById('game-result').style.display = 'none';
+      document.getElementById('game-content').style.display = 'block';
+      document.getElementById('game-start-btn').style.display = 'inline-flex';
+
+      const gameInfo = {
+        memory: { title: '🧠 Jeu de Mémoire', description: 'Trouve toutes les paires de cartes !' },
+        scramble: { title: '🔤 Mots Mélangés', description: 'Remets les lettres dans le bon ordre !' },
+        quiz: { title: '⚡ Quiz Rapide', description: 'Réponds aux questions avant la fin du temps !' },
+        matching: { title: '🎯 Correspondance', description: 'Associe les mots français et arabes !' }
+      };
+
+      const info = gameInfo[gameType];
+      document.getElementById('game-title').textContent = info.title;
+      document.getElementById('game-description').textContent = info.description;
+
+      // Reset score display
+      document.getElementById('game-score').textContent = '0';
+      document.getElementById('game-time').textContent = '0s';
+      document.getElementById('game-moves').textContent = '0';
+
+      // Contenu initial
+      document.getElementById('game-content').innerHTML = `
+        <div style="text-align: center; padding: 3rem; color: var(--text-light);">
+          <div style="font-size: 4rem; margin-bottom: 1rem;">🎮</div>
+          <p style="font-size: 1.125rem; font-weight: 700;">Clique sur "Commencer" pour jouer !</p>
+          <p style="margin-top: 0.5rem;">${info.description}</p>
+        </div>
+      `;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showGamesMenu() {
+      // Arrêter le timer s'il y en a un
+      if (window.gameTimer) {
+        clearInterval(window.gameTimer);
+        window.gameTimer = null;
+      }
+
+      document.getElementById('games-menu').style.display = 'grid';
+      document.getElementById('game-area').style.display = 'none';
+      currentGame = null;
+      updateBestScores();
+    }
+
+    function startCurrentGame() {
+      document.getElementById('game-result').style.display = 'none';
+      document.getElementById('game-content').style.display = 'block';
+      document.getElementById('game-start-btn').style.display = 'none';
+
+      if (currentGame === 'memory') startMemoryGame();
+      else if (currentGame === 'scramble') startScrambleGame();
+      else if (currentGame === 'quiz') startQuickQuizGame();
+      else if (currentGame === 'matching') startMatchingGame();
+    }
+
+    function showGameResult(score, time, stars) {
+      document.getElementById('game-content').style.display = 'none';
+      document.getElementById('game-result').style.display = 'block';
+      document.getElementById('result-score').textContent = score;
+      document.getElementById('result-time').textContent = time + 's';
+      document.getElementById('result-stars').innerHTML = '⭐'.repeat(stars);
+
+      // Sauvegarder le meilleur score
+      const bestScores = Storage.get('gameBestScores', {});
+      const currentBest = bestScores[currentGame] || 0;
+      if (score > currentBest) {
+        bestScores[currentGame] = score;
+        Storage.set('gameBestScores', bestScores);
+        Toast.show(`Nouveau meilleur score ! ${score} points`, 'success');
+      }
+
+      // Ajouter des étoiles
+      if (stars > 0) {
+        Progression.addStars(stars);
+        updateNavbar();
+      }
+
+      if (stars >= 2) {
+        Confetti.launch(2000);
+      }
+    }
+
+    function updateBestScores() {
+      const bestScores = Storage.get('gameBestScores', {});
+      document.getElementById('best-memory').textContent = bestScores.memory || 0;
+      document.getElementById('best-scramble').textContent = bestScores.scramble || 0;
+      document.getElementById('best-quiz').textContent = bestScores.quiz || 0;
+      document.getElementById('best-matching').textContent = bestScores.matching || 0;
+    }
+
+    function updateGameStats(score, time, moves) {
+      document.getElementById('game-score').textContent = score;
+      document.getElementById('game-time').textContent = time + 's';
+      if (moves !== undefined) document.getElementById('game-moves').textContent = moves;
+    }
+  </script>
+</body>
+</html>

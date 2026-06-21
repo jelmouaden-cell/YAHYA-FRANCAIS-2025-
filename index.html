@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="L'Aventure de Yahya - Plateforme éducative de français pour les vacances d'été">
+  <title>L'Aventure de Yahya - Apprends le français</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <span class="nav-brand-icon">🚀</span>
+      <span>L'Aventure de Yahya</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active"><span>🏠</span><span>Accueil</span></a></li>
+      <li><a href="lecons.html"><span>📚</span><span>Leçons</span></a></li>
+      <li><a href="jeux.html"><span>🎮</span><span>Jeux</span></a></li>
+      <li><a href="certificat.html"><span>🏆</span><span>Certificat</span></a></li>
+    </ul>
+    <div class="nav-progress">
+      <div class="nav-progress-bar">
+        <div class="nav-progress-fill" style="width: 0%"></div>
+      </div>
+      <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-light);">
+        <span class="nav-progress-text">0%</span>
+      </span>
+      <div class="nav-stars">
+        <span>⭐</span>
+        <span class="nav-stars-display">0</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content animate-fade-in">
+      <div class="hero-badge">
+        <span>☀️</span>
+        <span>Programme d'été 2025</span>
+      </div>
+
+      <div class="hero-avatar">🧑‍🎓</div>
+
+      <h1 class="hero-title">
+        Salut Yahya Armich !
+      </h1>
+      <p class="hero-subtitle">
+        Bienvenue dans ton aventure française !
+      </p>
+      <p class="hero-description">
+        Pendant ces vacances d'été, tu vas découvrir le français de façon amusante avec 
+        <strong>20 leçons</strong>, des <strong>jeux éducatifs</strong>, et plein de 
+        <strong>récompenses</strong> à gagner. Prêt pour l'aventure ?
+      </p>
+
+      <!-- Statistiques -->
+      <div class="hero-stats">
+        <div class="stat-item animate-slide-left" style="animation-delay: 0.1s">
+          <div class="stat-number" id="stat-lessons">0/20</div>
+          <div class="stat-label">Leçons terminées</div>
+        </div>
+        <div class="stat-item animate-slide-left" style="animation-delay: 0.2s">
+          <div class="stat-number" id="stat-stars">0 ⭐</div>
+          <div class="stat-label">Étoiles gagnées</div>
+        </div>
+        <div class="stat-item animate-slide-left" style="animation-delay: 0.3s">
+          <div class="stat-number" id="stat-badges">0</div>
+          <div class="stat-label">Badges débloqués</div>
+        </div>
+        <div class="stat-item animate-slide-left" style="animation-delay: 0.4s">
+          <div class="stat-number" id="stat-progress">0%</div>
+          <div class="stat-label">Progression</div>
+        </div>
+      </div>
+
+      <!-- Barre de progression principale -->
+      <div style="max-width: 500px; margin: 2rem auto;">
+        <div class="flex-between mb-1">
+          <span style="font-weight: 700; font-size: 0.875rem;">Ta progression</span>
+          <span style="font-weight: 700; font-size: 0.875rem; color: var(--primary);" id="main-progress-text">0%</span>
+        </div>
+        <div class="progress-container">
+          <div class="progress-fill" id="main-progress-bar" style="width: 0%"></div>
+          <span class="progress-text" id="main-progress-label">0%</span>
+        </div>
+      </div>
+
+      <!-- Boutons d'action -->
+      <div class="flex flex-center flex-wrap mt-4" style="gap: 1rem;">
+        <a href="lecons.html" class="btn btn-primary btn-lg animate-float">
+          <span>📚</span>
+          <span>Commencer l'aventure</span>
+        </a>
+        <a href="jeux.html" class="btn btn-secondary btn-lg">
+          <span>🎮</span>
+          <span>Jouer</span>
+        </a>
+        <a href="certificat.html" class="btn btn-purple btn-lg">
+          <span>🏆</span>
+          <span>Mon certificat</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Programme -->
+  <section class="section" style="background: var(--white);">
+    <div class="container">
+      <div class="section-header animate-fade-in">
+        <h2 class="section-title">📅 Programme des 4 semaines</h2>
+        <p class="section-subtitle">
+          20 leçons pour devenir un champion du français ! Chaque semaine, tu découvriras de nouvelles choses.
+        </p>
+      </div>
+
+      <div class="grid grid-2" id="weeks-container">
+        <!-- Semaine 1 -->
+        <div class="week-card animate-slide-left" data-week="1">
+          <div class="week-header">
+            <div class="flex" style="align-items: center; gap: 0.75rem;">
+              <div class="card-icon" style="background: #FFF0E8; font-size: 1.5rem;">📅</div>
+              <div>
+                <div class="week-title">Semaine 1</div>
+                <div style="font-size: 0.875rem; color: var(--text-light);">Les bases</div>
+              </div>
+            </div>
+            <div class="week-progress">
+              <span id="week1-progress">0/5</span>
+              <span>✓</span>
+            </div>
+          </div>
+          <div class="progress-container mb-2" style="height: 8px;">
+            <div class="progress-fill" id="week1-bar" style="width: 0%"></div>
+          </div>
+          <div class="lessons-list">
+            <div class="lesson-item" data-lesson="1">
+              <div class="lesson-number">1</div>
+              <div class="lesson-info">
+                <div class="lesson-name">L'Alphabet français</div>
+                <div class="lesson-meta">🔤 Apprendre les lettres</div>
+              </div>
+              <div class="lesson-status" id="lesson-status-1">○</div>
+            </div>
+            <div class="lesson-item" data-lesson="2">
+              <div class="lesson-number">2</div>
+              <div class="lesson-info">
+                <div class="lesson-name">La Prononciation</div>
+                <div class="lesson-meta">🗣️ Les sons de base</div>
+              </div>
+              <div class="lesson-status" id="lesson-status-2">○</div>
+            </div>
+            <div class="lesson-item" data-lesson="3">
+              <div class="lesson-number">3</div>
+              <div class="lesson-info">
+                <div class="lesson-name">Les Salutations</div>
+                <div class="lesson-meta">👋 Dire bonjour</div>
+              </div>
+              <div class="lesson-status" id="lesson-status-3">○</div>
+            </div>
+            <div class="lesson-item" data-lesson="4">
+              <div class="lesson-number">4</div>
+              <div class="lesson-info">
+                <div class="lesson-name">Se présenter</div>
+                <div class="lesson-meta">🧑 Ton nom et ton âge</div>
+              </div>
+              <div class="lesson-status" id="lesson-status-4">○</div>
+            </div>
+            <div class="lesson-item" data-lesson="5">
+              <div class="lesson-number">5</div>
+              <div class="lesson-info">
+                <div class="lesson-name">Les Nombres (1-20)</div>
+                <div class="lesson-meta">🔢 Compter en français</div>
+              </div>
+              <div class="lesson-status" id="lesson-status-5">○</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Semaine 2 -->
+        <div class="week-card animate-slide-right" data-week="2">
+          <div class="week-header">
+            <div class="flex" style="align-items: center; gap: 0.75rem;">
+              <div class="card-icon" style="background: #E8F8F7; font-size: 1.5rem;">📅</div>
+              <div>
+                <div class="week-title">Semaine 2</div>
+                <div style="font-size: 0.875rem; color: var(--text-light);">Le monde autour de toi</div>
+              </div>
+            </div>
+            <div class="week-progress">
+              <span id="week2-progress">0/5</span>
+              <span>✓</span>
+            </div>
+          </div>
+          <div class="progress-container mb-2" style="height: 8px;">
+            <div class="progress-fill" id="week2-bar" style="width: 0%; background: var(--gradient-secondary);"></div>
+          </div>
+          <div class="lessons-list">
+            <div class="lesson-item" data-lesson="6">
+              <div class="lesson-number" style="background: var(--gradient-secondary);">6</div>
+              <div class="lesson-info">
+                <div class="lesson-name">La Famille</div>
+                <div class="lesson-meta">👨‍👩‍👧‍👦 Les membres de la famille</div>
+              </div>
+              <div class="lesson-status" id="lesson-status-6">○</div>
+            </div>
+            <div class="lesson-item" data-lesson="7">
+              <div class="lesson-number" style="background: var(--gradient-secondary);">7</div>
+              <div class="lesson-info">
+                <div class="lesson-name">L'École</div>
+                <div class="lesson-meta">🏫 L'école et ses objets</div>
+              </div>
+              <div class="lesson-status" id="lesson-status-7">○</div>
+            </div>
+            <div class="lesson-item" data-lesson="8">
+              <div class="lesson-number" style="background: var(--gradient-secondary);">8</div>
+              <div class="lesson-info">
+                <div class="lesson-name">Les Couleurs</div>
+                <div class="lesson-meta">🎨 Toutes les couleurs</div>
+              </div>
+              <div class="lesson-status" id="lesson-status-8">○</div>
+            </div>
+            <div class="lesson-item" data-lesson="9">
+              <div class="lesson-number" style="background: var(--gradient-secondary);">9</div>
+              <div class="lesson-info">
+                <div class="lesson-name">Les Jours de la semaine</div>
+                <div class="lesson-meta">📆 Lundi, mardi, mercredi...</div>
+              </div>
+              <div class="lesson-status" id="lesson-status-9">○</div>
+            </div>
+            <div class="lesson-item" data-lesson="10">
+              <div class="lesson-number" style="background: var(--gradient-secondary);">10</div>
+              <div class="lesson-info">
+                <div class="lesson-name">Révision Semaine 2</div>
+                <div class="lesson-meta">📝 Réviser les leçons 6-9</div>
+              </div>
+              <div class="lesson-status" id="lesson-status-10">○</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Semaine 3 -->
+        <div class="week-card animate-slide-left" data-week="3">
+          <div class="week-header">
+            <div class="flex" style="align-items: center; gap: 0.75rem;">
+              <div class="card-icon" style="background: #F3E8FF; font-size: 1.5rem;">📅</div>
+              <div>
+                <div class="week-title">Semaine 3</div>
+                <div style="font-size: 0.875rem; color: var(--text-light);">Communication</div>
+              </div>
+            </div>
+            <div class="week-progress">
+              <span id="week3-progress">0/5</span>
+              <span>✓</span>
+            </div>
+          </div>
+          <div class="progress-container mb-2" style="height: 8px;">
+            <div class="progress-fill" id="week3-bar" style="width: 0%; background: var(--gradient-purple);"></div>
+          </div>
+          <div class="lessons-list">
+            <div class="lesson-item" data-lesson="11">
+              <div class="lesson-number" style="background: var(--gradient-purple);">11</div>
+              <div class="lesson-info">
+                <div class="lesson-name">Je suis / Tu es</div>
+                <div class="lesson-meta">✅ Le verbe être</div>
+              </div>
+              <div class="lesson-status" id="lesson-status-11">○</div>
+            </div>
+            <div class="lesson-item" data-lesson="12">
+              <div class="lesson-number" style="background: var(--gradient-purple);">12</div>
+              <div class="lesson-info">
+                <div class="lesson-name">Les Animaux</div>
+                <div class="lesson-meta">🐾 Les animaux familiers</div>
+              </div>
+              <div class="lesson-status" id="lesson-status-12">○</div>
+            </div>
+            <div class="lesson-item" data-lesson="13">
+              <div class="lesson-number" style="background: var(--gradient-purple);">13</div>
+              <div class="lesson-info">
+                <div class="lesson-name">Les Fruits</div>
+                <div class="lesson-meta">🍎 Pomme, banane, orange...</div>
+              </div>
+              <div class="lesson-status" id="lesson-status-13">○</div>
+            </div>
+            <div class="lesson-item" data-lesson="14">
+              <div class="lesson-number" style="background: var(--gradient-purple);">14</div>
+              <div class="lesson-info">
+                <div class="lesson-name">Questions simples</div>
+                <div class="lesson-meta">❓ Comment poser des questions</div>
+              </div>
+              <div class="lesson-status" id="lesson-status-14">○</div>
+            </div>
+            <div class="lesson-item" data-lesson="15">
+              <div class="lesson-number" style="background: var(--gradient-purple);">15</div>
+              <div class="lesson-info">
+                <div class="lesson-name">Révision Semaine 3</div>
+                <div class="lesson-meta">📝 Réviser les leçons 11-14</div>
+              </div>
+              <div class="lesson-status" id="lesson-status-15">○</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Semaine 4 -->
+        <div class="week-card animate-slide-right" data-week="4">
+          <div class="week-header">
+            <div class="flex" style="align-items: center; gap: 0.75rem;">
+              <div class="card-icon" style="background: #E0F2FE; font-size: 1.5rem;">📅</div>
+              <div>
+                <div class="week-title">Semaine 4</div>
+                <div style="font-size: 0.875rem; color: var(--text-light);">Lecture et écriture</div>
+              </div>
+            </div>
+            <div class="week-progress">
+              <span id="week4-progress">0/5</span>
+              <span>✓</span>
+            </div>
+          </div>
+          <div class="progress-container mb-2" style="height: 8px;">
+            <div class="progress-fill" id="week4-bar" style="width: 0%; background: var(--gradient-blue);"></div>
+          </div>
+          <div class="lessons-list">
+            <div class="lesson-item" data-lesson="16">
+              <div class="lesson-number" style="background: var(--gradient-blue);">16</div>
+              <div class="lesson-info">
+                <div class="lesson-name">Lecture simple</div>
+                <div class="lesson-meta">📖 Lire des textes courts</div>
+              </div>
+              <div class="lesson-status" id="lesson-status-16">○</div>
+            </div>
+            <div class="lesson-item" data-lesson="17">
+              <div class="lesson-number" style="background: var(--gradient-blue);">17</div>
+              <div class="lesson-info">
+                <div class="lesson-name">Compréhension</div>
+                <div class="lesson-meta">🧠 Comprendre ce que tu lis</div>
+              </div>
+              <div class="lesson-status" id="lesson-status-17">○</div>
+            </div>
+            <div class="lesson-item" data-lesson="18">
+              <div class="lesson-number" style="background: var(--gradient-blue);">18</div>
+              <div class="lesson-info">
+                <div class="lesson-name">Écriture</div>
+                <div class="lesson-meta">✍️ Écrire des phrases</div>
+              </div>
+              <div class="lesson-status" id="lesson-status-18">○</div>
+            </div>
+            <div class="lesson-item" data-lesson="19">
+              <div class="lesson-number" style="background: var(--gradient-blue);">19</div>
+              <div class="lesson-info">
+                <div class="lesson-name">Lecture avec audio</div>
+                <div class="lesson-meta">🎧 Lire et écouter</div>
+              </div>
+              <div class="lesson-status" id="lesson-status-19">○</div>
+            </div>
+            <div class="lesson-item" data-lesson="20">
+              <div class="lesson-number" style="background: var(--gradient-blue);">20</div>
+              <div class="lesson-info">
+                <div class="lesson-name">Évaluation finale</div>
+                <div class="lesson-meta">🏆 Bilan de tout le programme</div>
+              </div>
+              <div class="lesson-status" id="lesson-status-20">○</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Fonctionnalités -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">🎯 Ce qui t'attend</h2>
+        <p class="section-subtitle">Une plateforme complète pour apprendre le français de manière ludique</p>
+      </div>
+
+      <div class="grid grid-4">
+        <div class="card text-center animate-fade-in" style="animation-delay: 0.1s">
+          <div class="card-icon" style="background: #FFF0E8; margin: 0 auto 1rem; font-size: 2rem;">📚</div>
+          <h3 class="card-title">20 Leçons</h3>
+          <p style="color: var(--text-light); font-size: 0.875rem;">Des leçons progressives avec du vocabulaire, des exemples et des quiz interactifs.</p>
+        </div>
+
+        <div class="card text-center animate-fade-in" style="animation-delay: 0.2s">
+          <div class="card-icon" style="background: #E8F8F7; margin: 0 auto 1rem; font-size: 2rem;">🎮</div>
+          <h3 class="card-title">4 Jeux</h3>
+          <p style="color: var(--text-light); font-size: 0.875rem;">Mémoire, mots mélangés, quiz rapide et correspondance pour réviser en s'amusant.</p>
+        </div>
+
+        <div class="card text-center animate-fade-in" style="animation-delay: 0.3s">
+          <div class="card-icon" style="background: #F3E8FF; margin: 0 auto 1rem; font-size: 2rem;">⭐</div>
+          <h3 class="card-title">Récompenses</h3>
+          <p style="color: var(--text-light); font-size: 0.875rem;">Gagne des étoiles et des badges à chaque leçon terminée. Deviens un champion !</p>
+        </div>
+
+        <div class="card text-center animate-fade-in" style="animation-delay: 0.4s">
+          <div class="card-icon" style="background: #E0F2FE; margin: 0 auto 1rem; font-size: 2rem;">🏆</div>
+          <h3 class="card-title">Certificat</h3>
+          <p style="color: var(--text-light); font-size: 0.875rem;">Reçois un certificat de réussite à la fin du programme. Tu pourras l'imprimer !</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Badges -->
+  <section class="section" style="background: var(--white);">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">🎖️ Collection de badges</h2>
+        <p class="section-subtitle">Termine des leçons et débloque tous ces badges !</p>
+      </div>
+
+      <div class="grid grid-4" id="badges-container">
+        <div class="card text-center badge-card" data-badge="first_lesson">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem; opacity: 0.3; filter: grayscale(1);" class="badge-icon">🌟</div>
+          <h4 style="font-weight: 700; margin-bottom: 0.25rem;">Premier pas</h4>
+          <p style="font-size: 0.75rem; color: var(--text-light);">Terminer ta première leçon</p>
+        </div>
+        <div class="card text-center badge-card" data-badge="five_lessons">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem; opacity: 0.3; filter: grayscale(1);" class="badge-icon">📚</div>
+          <h4 style="font-weight: 700; margin-bottom: 0.25rem;">Bon début</h4>
+          <p style="font-size: 0.75rem; color: var(--text-light);">Terminer 5 leçons</p>
+        </div>
+        <div class="card text-center badge-card" data-badge="ten_lessons">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem; opacity: 0.3; filter: grayscale(1);" class="badge-icon">🎯</div>
+          <h4 style="font-weight: 700; margin-bottom: 0.25rem;">À mi-parcours</h4>
+          <p style="font-size: 0.75rem; color: var(--text-light);">Terminer 10 leçons</p>
+        </div>
+        <div class="card text-center badge-card" data-badge="fifteen_lessons">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem; opacity: 0.3; filter: grayscale(1);" class="badge-icon">🚀</div>
+          <h4 style="font-weight: 700; margin-bottom: 0.25rem;">Presque là</h4>
+          <p style="font-size: 0.75rem; color: var(--text-light);">Terminer 15 leçons</p>
+        </div>
+        <div class="card text-center badge-card" data-badge="all_lessons">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem; opacity: 0.3; filter: grayscale(1);" class="badge-icon">🏆</div>
+          <h4 style="font-weight: 700; margin-bottom: 0.25rem;">Champion</h4>
+          <p style="font-size: 0.75rem; color: var(--text-light);">Terminer toutes les leçons</p>
+        </div>
+        <div class="card text-center badge-card" data-badge="ten_stars">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem; opacity: 0.3; filter: grayscale(1);" class="badge-icon">⭐</div>
+          <h4 style="font-weight: 700; margin-bottom: 0.25rem;">Brillant</h4>
+          <p style="font-size: 0.75rem; color: var(--text-light);">Gagner 10 étoiles</p>
+        </div>
+        <div class="card text-center badge-card" data-badge="thirty_stars">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem; opacity: 0.3; filter: grayscale(1);" class="badge-icon">✨</div>
+          <h4 style="font-weight: 700; margin-bottom: 0.25rem;">Étoile filante</h4>
+          <p style="font-size: 0.75rem; color: var(--text-light);">Gagner 30 étoiles</p>
+        </div>
+        <div class="card text-center badge-card" data-badge="week1">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem; opacity: 0.3; filter: grayscale(1);" class="badge-icon">📅</div>
+          <h4 style="font-weight: 700; margin-bottom: 0.25rem;">Semaine 1</h4>
+          <p style="font-size: 0.75rem; color: var(--text-light);">Terminer la semaine 1</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p class="footer-text">
+      <span>🚀</span> L'Aventure de Yahya - Programme de français pour les vacances d'été 2025
+      <br><span class="footer-heart">❤️</span> Créé avec amour pour Yahya Armich
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Mise à jour de la page d'accueil avec les données de progression
+    document.addEventListener('DOMContentLoaded', () => {
+      updateHomePage();
+    });
+
+    function updateHomePage() {
+      const completed = Progression.getCompletedLessons();
+      const stars = Progression.getStars();
+      const badges = Progression.getBadges();
+      const progress = Progression.getProgress();
+
+      // Stats
+      document.getElementById('stat-lessons').textContent = `${completed.length}/${TOTAL_LESSONS}`;
+      document.getElementById('stat-stars').textContent = `${stars} ⭐`;
+      document.getElementById('stat-badges').textContent = badges.length;
+      document.getElementById('stat-progress').textContent = `${progress}%`;
+
+      // Barre de progression
+      document.getElementById('main-progress-bar').style.width = progress + '%';
+      document.getElementById('main-progress-text').textContent = progress + '%';
+      document.getElementById('main-progress-label').textContent = progress + '%';
+
+      // Progression par semaine
+      for (let week = 1; week <= 4; week++) {
+        const weekProg = Progression.getWeekProgress(week);
+        const progressEl = document.getElementById(`week${week}-progress`);
+        const barEl = document.getElementById(`week${week}-bar`);
+        if (progressEl) progressEl.textContent = `${weekProg.completed}/${weekProg.total}`;
+        if (barEl) barEl.style.width = weekProg.percent + '%';
+      }
+
+      // Statut des leçons
+      for (let i = 1; i <= TOTAL_LESSONS; i++) {
+        const statusEl = document.getElementById(`lesson-status-${i}`);
+        const itemEl = document.querySelector(`.lesson-item[data-lesson="${i}"]`);
+        if (statusEl) {
+          if (completed.includes(i)) {
+            statusEl.textContent = '✅';
+            if (itemEl) itemEl.classList.add('completed');
+          } else if (i === 1 || completed.includes(i - 1)) {
+            statusEl.textContent = '▶️';
+            if (itemEl) itemEl.classList.add('current');
+          } else {
+            statusEl.textContent = '🔒';
+          }
+        }
+      }
+
+      // Badges débloqués
+      badges.forEach(badgeId => {
+        const badgeCard = document.querySelector(`.badge-card[data-badge="${badgeId}"]`);
+        if (badgeCard) {
+          const icon = badgeCard.querySelector('.badge-icon');
+          if (icon) {
+            icon.style.opacity = '1';
+            icon.style.filter = 'none';
+            icon.style.animation = 'bounce 0.6s ease';
+          }
+          badgeCard.style.border = '2px solid var(--accent)';
+          badgeCard.style.background = '#FFFDF5';
+        }
+      });
+
+      // Rendre les leçons cliquables
+      document.querySelectorAll('.lesson-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const lessonId = item.getAttribute('data-lesson');
+          window.location.href = `lecons.html?lecon=${lessonId}`;
+        });
+      });
+    }
+  </script>
+</body>
+</html>
